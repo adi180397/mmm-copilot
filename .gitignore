@@ -1,0 +1,12 @@
+myenv/
+.venv/
+.env
+logs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+data/processed/
+*.db
+.pytest_cache/
+*.egg-info/

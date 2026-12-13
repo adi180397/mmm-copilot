@@ -1,0 +1,8 @@
+pandas
+numpy
+langgraph
+pyarrow
+dotenv
+langchain
+langchain-groq
+streamlit

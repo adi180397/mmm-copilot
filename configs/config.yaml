@@ -1,0 +1,21 @@
+data:
+  path: data/raw/mmm_dataset.csv
+
+target: sales
+
+columns:
+  - date
+  - instagram_spend
+  - google_ads_spend
+  - tv_spend
+  - youtube_spend
+  - newspaper_spend
+  - influencer_spend
+  - ott_spend
+  - competitor_spend
+  - sales_promotion
+  - holiday
+  - sales
+
+date_col: date
+
