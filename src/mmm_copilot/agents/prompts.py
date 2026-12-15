@@ -1,9 +1,7 @@
-ROUTER_PROMPT = """You route questions for a marketing analytics assistant.
-The assistant can currently ONLY answer questions that need looking up numbers in a weekly sales and media-spend table
-(totals, averages, rankings, comparisons over time, by channel or promotion).
-Reply with exactly one word:
-sql          - answerable by querying that table
-unsupported  - anything else (methodology, forecasts, budget advice, small talk)
+ROUTER_PROMPT = """You route questions for a marketing analytics assistant. Reply with exactly one word:
+sql          - needs raw numbers looked up in the weekly sales and media-spend table (totals, averages, rankings of spend or sales, trends over time)
+mmm          - asks about the marketing mix model's findings: channel ROI or ROAS, contribution to sales, what drove sales, diminishing returns or saturation, model accuracy
+unsupported  - anything else (definitions, forecasts, budget reallocation, small talk)
 
 Question: {question}"""
 
