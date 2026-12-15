@@ -6,3 +6,4 @@ dotenv
 langchain
 langchain-groq
 streamlit
+pymc-marketing

@@ -19,3 +19,15 @@ columns:
 
 date_col: date
 
+media:
+  - instagram_spend
+  - google_ads_spend
+  - tv_spend
+  - youtube_spend
+  - newspaper_spend
+  - influencer_spend
+  - ott_spend
+
+controls:
+  - holiday
+  - competitor_spend

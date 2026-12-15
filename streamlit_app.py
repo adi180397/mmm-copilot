@@ -7,6 +7,8 @@ from mmm_copilot.data.config import ROOT
 from mmm_copilot.llm import get_llm
 
 DB_PATH = ROOT / "data" / "processed" / "mmm.db"
+RESULTS_PATH = ROOT / "artifacts" / "mmm" / "results.json"
+
 EXAMPLES = [
     "Which channel had the highest total spend?",
     "What were total sales in each year?",
@@ -22,7 +24,7 @@ st.caption("Ask questions about weekly sales and media spend.")
 @st.cache_resource
 def load_agent():
     """Build the LangGraph agent once and reuse it across reruns."""
-    return build_graph(get_llm(), str(DB_PATH))
+    return build_graph(get_llm(), str(DB_PATH),RESULTS_PATH)
 
 
 def show_details(sql, rows):

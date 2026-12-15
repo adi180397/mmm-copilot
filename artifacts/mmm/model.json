@@ -1,0 +1,32 @@
+{
+  "media_cols": [
+    "instagram_spend",
+    "google_ads_spend",
+    "tv_spend",
+    "youtube_spend",
+    "newspaper_spend",
+    "influencer_spend",
+    "ott_spend"
+  ],
+  "target": "sales",
+  "date_col": "date",
+  "holiday_col": "holiday",
+  "competitor_col": "competitor_spend",
+  "l_max": 8,
+  "yearly_seasonality": 2,
+  "include_trend": true,
+  "baseline_nonnegative": true,
+  "prep": {
+    "start_date": "2022-01-03",
+    "trend_mean": 1.9931553730321696,
+    "trend_std": 1.1590441593370016,
+    "comp_mean": 284810.2870813397,
+    "comp_std": 69135.08065259102,
+    "promo_mode": "dummies",
+    "promo_source_cols": [
+      "sales_promotion_BOGO",
+      "sales_promotion_Coupons",
+      "sales_promotion_Flash Sale"
+    ]
+  }
+}

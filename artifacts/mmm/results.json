@@ -1,0 +1,908 @@
+{
+  "model": {
+    "type": "Bayesian MMM (PyMC-Marketing: geometric adstock, logistic saturation)",
+    "trained_on": {
+      "start": "2022-01-03",
+      "end": "2025-12-29",
+      "weeks": 209
+    },
+    "metrics": {
+      "holdout_weeks": 12,
+      "holdout_r2": 0.804266817289303,
+      "holdout_mape_pct": 6.650614927785374,
+      "holdout_coverage_pct": 100.0,
+      "holdout_diagnostics": {
+        "divergences": 0,
+        "max_r_hat": 1.0040276260955914,
+        "min_ess_bulk": 1384.6109984847049,
+        "ok": true
+      },
+      "in_sample_r2": 0.5662196245254469,
+      "in_sample_mape_pct": Infinity
+    },
+    "diagnostics": {
+      "divergences": 0,
+      "max_r_hat": 1.0051339890647704,
+      "min_ess_bulk": 868.3775436966781,
+      "ok": true
+    },
+    "interval": "94%"
+  },
+  "channels": {
+    "instagram_spend": {
+      "label": "instagram",
+      "total_spend": 11440220.0,
+      "contribution": {
+        "mean": 99153219.3712901,
+        "low": 69211054.89822923,
+        "high": 135480018.80007294
+      },
+      "contribution_share_pct": {
+        "mean": 20.747598036345785,
+        "low": 14.482264477190599,
+        "high": 28.348902737033857
+      },
+      "avg_roas": {
+        "mean": 8.667072781055792,
+        "low": 6.049801043881081,
+        "high": 11.84243124695792
+      },
+      "marginal_roas": {
+        "mean": 3.652692703137223,
+        "low": 0.3918547764848237,
+        "high": 7.5876439572237135
+      },
+      "prob_best_avg_roas_pct": 0.625,
+      "prob_best_marginal_roas_pct": 2.9000000000000004,
+      "typical_weekly_spend": 71951.06918238994,
+      "weeks_active": 159,
+      "adstock_retention": 0.32717731959926694,
+      "saturation_lam": 3.820977686226578,
+      "response_curve": [
+        {
+          "weekly_spend": 0.0,
+          "weekly_sales": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        {
+          "weekly_spend": 11213.57142857143,
+          "weekly_sales": 150909.60796037814,
+          "low": 76485.59693465158,
+          "high": 291821.4626546085
+        },
+        {
+          "weekly_spend": 22427.14285714286,
+          "weekly_sales": 283702.4467580516,
+          "low": 151843.3816267834,
+          "high": 505844.56031536974
+        },
+        {
+          "weekly_spend": 33640.71428571429,
+          "weekly_sales": 391435.93690349767,
+          "low": 224933.75526988908,
+          "high": 641259.2989651778
+        },
+        {
+          "weekly_spend": 44854.28571428572,
+          "weekly_sales": 475771.1007856277,
+          "low": 294200.2874251289,
+          "high": 716504.1364009329
+        },
+        {
+          "weekly_spend": 56067.857142857145,
+          "weekly_sales": 541223.4333794999,
+          "low": 358912.8504242802,
+          "high": 761248.7304405556
+        },
+        {
+          "weekly_spend": 67281.42857142858,
+          "weekly_sales": 592281.76393632,
+          "low": 414257.6682730716,
+          "high": 792695.0347214419
+        },
+        {
+          "weekly_spend": 78495.0,
+          "weekly_sales": 632572.8310771933,
+          "low": 462144.63706323534,
+          "high": 817848.6147753791
+        },
+        {
+          "weekly_spend": 89708.57142857143,
+          "weekly_sales": 664817.5785419805,
+          "low": 494554.0347936478,
+          "high": 846587.326098417
+        },
+        {
+          "weekly_spend": 100922.14285714287,
+          "weekly_sales": 691002.8946943211,
+          "low": 511204.2054933786,
+          "high": 876214.7672426255
+        },
+        {
+          "weekly_spend": 112135.71428571429,
+          "weekly_sales": 712570.6604398368,
+          "low": 522489.5908177837,
+          "high": 918821.3857601447
+        },
+        {
+          "weekly_spend": 123349.28571428572,
+          "weekly_sales": 730571.4883199541,
+          "low": 528531.4553171056,
+          "high": 969316.8393756702
+        },
+        {
+          "weekly_spend": 134562.85714285716,
+          "weekly_sales": 745778.0521772708,
+          "low": 532753.8936504106,
+          "high": 1021357.0418844671
+        },
+        {
+          "weekly_spend": 145776.42857142858,
+          "weekly_sales": 758765.4410923199,
+          "low": 534778.951110776,
+          "high": 1073942.2105834505
+        },
+        {
+          "weekly_spend": 156990.0,
+          "weekly_sales": 769967.3292234177,
+          "low": 535895.421884122,
+          "high": 1133255.8740339621
+        }
+      ]
+    },
+    "google_ads_spend": {
+      "label": "google_ads",
+      "total_spend": 12024860.0,
+      "contribution": {
+        "mean": 126057514.56531923,
+        "low": 95223571.42901047,
+        "high": 155824545.33123004
+      },
+      "contribution_share_pct": {
+        "mean": 26.37726397837302,
+        "low": 19.925327650696786,
+        "high": 32.60595118573444
+      },
+      "avg_roas": {
+        "mean": 10.483075442484921,
+        "low": 7.9188923138407,
+        "high": 12.9585330167029
+      },
+      "marginal_roas": {
+        "mean": 1.6844325821644357,
+        "low": 0.16672268364241632,
+        "high": 5.113160368933895
+      },
+      "prob_best_avg_roas_pct": 3.6999999999999997,
+      "prob_best_marginal_roas_pct": 0.2,
+      "typical_weekly_spend": 93215.96899224806,
+      "weeks_active": 129,
+      "adstock_retention": 0.5488802762773902,
+      "saturation_lam": 5.533652871069459,
+      "response_curve": [
+        {
+          "weekly_spend": 0.0,
+          "weekly_sales": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        {
+          "weekly_spend": 13534.285714285714,
+          "weekly_sales": 258884.71168166853,
+          "low": 141625.73925855412,
+          "high": 398864.48999629385
+        },
+        {
+          "weekly_spend": 27068.571428571428,
+          "weekly_sales": 471715.0579135996,
+          "low": 275547.6912818001,
+          "high": 673343.7000921434
+        },
+        {
+          "weekly_spend": 40602.857142857145,
+          "weekly_sales": 624364.1388985227,
+          "low": 400075.0556559486,
+          "high": 826583.674850341
+        },
+        {
+          "weekly_spend": 54137.142857142855,
+          "weekly_sales": 726085.8774392908,
+          "low": 506447.9331943248,
+          "high": 915961.5767115657
+        },
+        {
+          "weekly_spend": 67671.42857142857,
+          "weekly_sales": 791765.9307091383,
+          "low": 590992.0407333141,
+          "high": 969248.2071870161
+        },
+        {
+          "weekly_spend": 81205.71428571429,
+          "weekly_sales": 833865.6703422026,
+          "low": 651529.0500059773,
+          "high": 1002794.5563702526
+        },
+        {
+          "weekly_spend": 94740.0,
+          "weekly_sales": 861017.22316681,
+          "low": 689568.3736077048,
+          "high": 1030334.7133433276
+        },
+        {
+          "weekly_spend": 108274.28571428571,
+          "weekly_sales": 878767.1766306019,
+          "low": 712106.4049918249,
+          "high": 1051791.532839979
+        },
+        {
+          "weekly_spend": 121808.57142857142,
+          "weekly_sales": 890576.5976461833,
+          "low": 723755.0740324936,
+          "high": 1066697.2603200332
+        },
+        {
+          "weekly_spend": 135342.85714285713,
+          "weekly_sales": 898589.0186082928,
+          "low": 730928.81447435,
+          "high": 1081795.5433149892
+        },
+        {
+          "weekly_spend": 148877.14285714284,
+          "weekly_sales": 904137.0170444112,
+          "low": 733157.6354888111,
+          "high": 1100162.1562534499
+        },
+        {
+          "weekly_spend": 162411.42857142858,
+          "weekly_sales": 908057.3340038377,
+          "low": 734360.7749214688,
+          "high": 1111503.2576895435
+        },
+        {
+          "weekly_spend": 175945.7142857143,
+          "weekly_sales": 910882.5194841521,
+          "low": 734787.2741092348,
+          "high": 1122515.871062592
+        },
+        {
+          "weekly_spend": 189480.0,
+          "weekly_sales": 912956.8332541679,
+          "low": 735681.0757937427,
+          "high": 1134193.9031242498
+        }
+      ]
+    },
+    "tv_spend": {
+      "label": "tv",
+      "total_spend": 7870450.0,
+      "contribution": {
+        "mean": 36160456.779434994,
+        "low": 13014244.530826122,
+        "high": 66129046.853879824
+      },
+      "contribution_share_pct": {
+        "mean": 7.566497858844166,
+        "low": 2.7232026956300204,
+        "high": 13.837360918290516
+      },
+      "avg_roas": {
+        "mean": 4.594458611570494,
+        "low": 1.6535578690959374,
+        "high": 8.402193883943081
+      },
+      "marginal_roas": {
+        "mean": 3.2640558024954816,
+        "low": 0.5214745372000267,
+        "high": 6.8116210233555465
+      },
+      "prob_best_avg_roas_pct": 0.1,
+      "prob_best_marginal_roas_pct": 1.05,
+      "typical_weekly_spend": 51779.27631578947,
+      "weeks_active": 152,
+      "adstock_retention": 0.32396848123719335,
+      "saturation_lam": 2.047655078766869,
+      "response_curve": [
+        {
+          "weekly_spend": 0.0,
+          "weekly_sales": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        {
+          "weekly_spend": 7839.642857142857,
+          "weekly_sales": 43753.52662040591,
+          "low": 14656.27431164109,
+          "high": 89854.23953682538
+        },
+        {
+          "weekly_spend": 15679.285714285714,
+          "weekly_sales": 85501.8245731864,
+          "low": 28982.743758995854,
+          "high": 170397.244946307
+        },
+        {
+          "weekly_spend": 23518.928571428572,
+          "weekly_sales": 124148.40170500238,
+          "low": 43023.685388223435,
+          "high": 239762.24891713107
+        },
+        {
+          "weekly_spend": 31358.571428571428,
+          "weekly_sales": 159356.75552483133,
+          "low": 56825.461965263195,
+          "high": 300037.4029961984
+        },
+        {
+          "weekly_spend": 39198.21428571428,
+          "weekly_sales": 191189.2594185315,
+          "low": 68165.85910430741,
+          "high": 352022.5372713109
+        },
+        {
+          "weekly_spend": 47037.857142857145,
+          "weekly_sales": 219890.10068817926,
+          "low": 79444.90421029985,
+          "high": 397672.84349490266
+        },
+        {
+          "weekly_spend": 54877.5,
+          "weekly_sales": 245769.52296801432,
+          "low": 88944.39200707152,
+          "high": 444280.8241844556
+        },
+        {
+          "weekly_spend": 62717.142857142855,
+          "weekly_sales": 269144.8089206226,
+          "low": 96900.87171289165,
+          "high": 490078.7828194755
+        },
+        {
+          "weekly_spend": 70556.78571428571,
+          "weekly_sales": 290312.9585824044,
+          "low": 102508.1134916844,
+          "high": 531422.8605393292
+        },
+        {
+          "weekly_spend": 78396.42857142857,
+          "weekly_sales": 309540.25975692656,
+          "low": 108962.0130566711,
+          "high": 568326.4938715203
+        },
+        {
+          "weekly_spend": 86236.07142857142,
+          "weekly_sales": 327060.26639315387,
+          "low": 114406.51250489563,
+          "high": 607044.6253826929
+        },
+        {
+          "weekly_spend": 94075.71428571429,
+          "weekly_sales": 343075.5964839001,
+          "low": 117993.8571594438,
+          "high": 644807.289183387
+        },
+        {
+          "weekly_spend": 101915.35714285714,
+          "weekly_sales": 357761.2006671646,
+          "low": 119650.08827914674,
+          "high": 685746.2723590826
+        },
+        {
+          "weekly_spend": 109755.0,
+          "weekly_sales": 371267.96542526066,
+          "low": 119983.70377462485,
+          "high": 720243.507339442
+        }
+      ]
+    },
+    "youtube_spend": {
+      "label": "youtube",
+      "total_spend": 5989090.0,
+      "contribution": {
+        "mean": 15397983.317675296,
+        "low": 1479487.5220573165,
+        "high": 34958056.0185351
+      },
+      "contribution_share_pct": {
+        "mean": 3.2219949132381718,
+        "low": 0.3095795840222862,
+        "high": 7.314898084031703
+      },
+      "avg_roas": {
+        "mean": 2.5710054979429753,
+        "low": 0.2470304373548096,
+        "high": 5.836956201782758
+      },
+      "marginal_roas": {
+        "mean": 1.9607717650622511,
+        "low": 0.12021208938905872,
+        "high": 4.750126552305794
+      },
+      "prob_best_avg_roas_pct": 0.0,
+      "prob_best_marginal_roas_pct": 0.2,
+      "typical_weekly_spend": 41590.90277777778,
+      "weeks_active": 144,
+      "adstock_retention": 0.29583881728713385,
+      "saturation_lam": 2.02299647934818,
+      "response_curve": [
+        {
+          "weekly_spend": 0.0,
+          "weekly_sales": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        {
+          "weekly_spend": 7155.0,
+          "weekly_sales": 21570.387117110957,
+          "low": 2155.033094408401,
+          "high": 51665.37875813063
+        },
+        {
+          "weekly_spend": 14310.0,
+          "weekly_sales": 42226.34579498527,
+          "low": 4247.50379218087,
+          "high": 98694.20807081892
+        },
+        {
+          "weekly_spend": 21465.0,
+          "weekly_sales": 61435.08540324772,
+          "low": 6161.817896744408,
+          "high": 140979.02975738875
+        },
+        {
+          "weekly_spend": 28620.0,
+          "weekly_sales": 79017.77127837182,
+          "low": 7760.832330177658,
+          "high": 179330.43584752773
+        },
+        {
+          "weekly_spend": 35775.0,
+          "weekly_sales": 94993.0073364948,
+          "low": 9343.205356026057,
+          "high": 213698.3894550849
+        },
+        {
+          "weekly_spend": 42930.0,
+          "weekly_sales": 109469.11803473918,
+          "low": 10539.452456610967,
+          "high": 247256.20816095523
+        },
+        {
+          "weekly_spend": 50085.0,
+          "weekly_sales": 122586.71471893863,
+          "low": 11854.065845303076,
+          "high": 276351.31057111174
+        },
+        {
+          "weekly_spend": 57240.0,
+          "weekly_sales": 134490.7940918865,
+          "low": 12902.557636838434,
+          "high": 304656.7937021887
+        },
+        {
+          "weekly_spend": 64395.0,
+          "weekly_sales": 145318.29207488112,
+          "low": 13967.845302898859,
+          "high": 329103.4084532394
+        },
+        {
+          "weekly_spend": 71550.0,
+          "weekly_sales": 155193.27710699118,
+          "low": 14788.17224405104,
+          "high": 353598.64943823795
+        },
+        {
+          "weekly_spend": 78705.0,
+          "weekly_sales": 164225.77814791756,
+          "low": 15396.057653272015,
+          "high": 378199.00881937623
+        },
+        {
+          "weekly_spend": 85860.0,
+          "weekly_sales": 172512.26948503064,
+          "low": 15946.810143370236,
+          "high": 398760.0343109664
+        },
+        {
+          "weekly_spend": 93015.0,
+          "weekly_sales": 180136.84708680218,
+          "low": 16284.023938057575,
+          "high": 419599.4200423522
+        },
+        {
+          "weekly_spend": 100170.0,
+          "weekly_sales": 187172.6281745139,
+          "low": 16736.98138581247,
+          "high": 439147.2120214983
+        }
+      ]
+    },
+    "newspaper_spend": {
+      "label": "newspaper",
+      "total_spend": 1069650.0,
+      "contribution": {
+        "mean": 24410395.642312903,
+        "low": 6586755.39775901,
+        "high": 45081700.65425
+      },
+      "contribution_share_pct": {
+        "mean": 5.107822821147047,
+        "low": 1.3782644095972207,
+        "high": 9.433248964582525
+      },
+      "avg_roas": {
+        "mean": 22.82091865779732,
+        "low": 6.157860419538176,
+        "high": 42.146216663628294
+      },
+      "marginal_roas": {
+        "mean": 12.8686506327879,
+        "low": 1.128205149425657,
+        "high": 30.487686444373942
+      },
+      "prob_best_avg_roas_pct": 86.275,
+      "prob_best_marginal_roas_pct": 68.8,
+      "typical_weekly_spend": 7376.896551724138,
+      "weeks_active": 145,
+      "adstock_retention": 0.2415246209977625,
+      "saturation_lam": 2.7645707567377285,
+      "response_curve": [
+        {
+          "weekly_spend": 0.0,
+          "weekly_sales": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        {
+          "weekly_spend": 1090.7142857142858,
+          "weekly_sales": 34574.99333285461,
+          "low": 7677.857965314993,
+          "high": 83267.56489071932
+        },
+        {
+          "weekly_spend": 2181.4285714285716,
+          "weekly_sales": 66325.4264518261,
+          "low": 15087.939202184136,
+          "high": 149462.7810851132
+        },
+        {
+          "weekly_spend": 3272.1428571428573,
+          "weekly_sales": 93986.08112456306,
+          "low": 22128.475984687968,
+          "high": 198664.98669725534
+        },
+        {
+          "weekly_spend": 4362.857142857143,
+          "weekly_sales": 117556.82686405489,
+          "low": 28976.352387141556,
+          "high": 236341.99758543837
+        },
+        {
+          "weekly_spend": 5453.571428571429,
+          "weekly_sales": 137550.7529431465,
+          "low": 35526.90864648161,
+          "high": 263736.3188003366
+        },
+        {
+          "weekly_spend": 6544.285714285715,
+          "weekly_sales": 154577.3722083951,
+          "low": 41507.13488340072,
+          "high": 285241.2793970021
+        },
+        {
+          "weekly_spend": 7635.0,
+          "weekly_sales": 169187.86749975375,
+          "low": 46236.69677669957,
+          "high": 306590.87417269335
+        },
+        {
+          "weekly_spend": 8725.714285714286,
+          "weekly_sales": 181837.17510251992,
+          "low": 50348.070792681625,
+          "high": 325185.9402689904
+        },
+        {
+          "weekly_spend": 9816.428571428572,
+          "weekly_sales": 192887.84140244394,
+          "low": 54448.87230247464,
+          "high": 347425.5215423566
+        },
+        {
+          "weekly_spend": 10907.142857142859,
+          "weekly_sales": 202625.3927041755,
+          "low": 55997.69332928657,
+          "high": 369284.19301726046
+        },
+        {
+          "weekly_spend": 11997.857142857143,
+          "weekly_sales": 211274.50422121928,
+          "low": 57370.599495814204,
+          "high": 388864.27146350814
+        },
+        {
+          "weekly_spend": 13088.57142857143,
+          "weekly_sales": 219012.7834001542,
+          "low": 59027.643626316065,
+          "high": 412309.55752500833
+        },
+        {
+          "weekly_spend": 14179.285714285716,
+          "weekly_sales": 225981.6631884194,
+          "low": 61017.66231064699,
+          "high": 434952.3022271863
+        },
+        {
+          "weekly_spend": 15270.0,
+          "weekly_sales": 232294.74432701344,
+          "low": 61871.235466507365,
+          "high": 455340.32242375467
+        }
+      ]
+    },
+    "influencer_spend": {
+      "label": "influencer",
+      "total_spend": 4706220.0,
+      "contribution": {
+        "mean": 44761726.54780051,
+        "low": 24909650.682683818,
+        "high": 66981096.20347945
+      },
+      "contribution_share_pct": {
+        "mean": 9.366295070551168,
+        "low": 5.212290865260143,
+        "high": 14.01565041332371
+      },
+      "avg_roas": {
+        "mean": 9.511184463922321,
+        "low": 5.292921002988347,
+        "high": 14.232461764107807
+      },
+      "marginal_roas": {
+        "mean": 7.087162686942322,
+        "low": 2.1480174427066943,
+        "high": 11.912178710715951
+      },
+      "prob_best_avg_roas_pct": 3.875,
+      "prob_best_marginal_roas_pct": 25.0,
+      "typical_weekly_spend": 31374.8,
+      "weeks_active": 150,
+      "adstock_retention": 0.25665068422603815,
+      "saturation_lam": 2.235695281234677,
+      "response_curve": [
+        {
+          "weekly_spend": 0.0,
+          "weekly_sales": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        {
+          "weekly_spend": 5697.857142857143,
+          "weekly_sales": 64993.065154152515,
+          "low": 33337.2526335639,
+          "high": 113239.25097408387
+        },
+        {
+          "weekly_spend": 11395.714285714286,
+          "weekly_sales": 126865.8773317675,
+          "low": 66538.30956669209,
+          "high": 214086.3155818197
+        },
+        {
+          "weekly_spend": 17093.571428571428,
+          "weekly_sales": 183683.96622595054,
+          "low": 98929.34183252064,
+          "high": 295185.523448939
+        },
+        {
+          "weekly_spend": 22791.428571428572,
+          "weekly_sales": 234791.07231816248,
+          "low": 128969.23142621668,
+          "high": 360456.80982641614
+        },
+        {
+          "weekly_spend": 28489.285714285717,
+          "weekly_sales": 280319.66063263494,
+          "low": 156184.3982701689,
+          "high": 419796.08093865815
+        },
+        {
+          "weekly_spend": 34187.142857142855,
+          "weekly_sales": 320757.4431021738,
+          "low": 180017.40941138988,
+          "high": 471240.5381588905
+        },
+        {
+          "weekly_spend": 39885.0,
+          "weekly_sales": 356700.5477267891,
+          "low": 201328.53599533986,
+          "high": 521969.2334783274
+        },
+        {
+          "weekly_spend": 45582.857142857145,
+          "weekly_sales": 388737.1572629798,
+          "low": 216990.9837355852,
+          "high": 574689.3219476276
+        },
+        {
+          "weekly_spend": 51280.71428571429,
+          "weekly_sales": 417400.70561836223,
+          "low": 230753.88266823284,
+          "high": 632873.524154467
+        },
+        {
+          "weekly_spend": 56978.571428571435,
+          "weekly_sales": 443156.2534060406,
+          "low": 242156.80278817884,
+          "high": 680776.5620278536
+        },
+        {
+          "weekly_spend": 62676.42857142857,
+          "weekly_sales": 466401.46128352446,
+          "low": 249018.63781981944,
+          "high": 734897.6845788457
+        },
+        {
+          "weekly_spend": 68374.28571428571,
+          "weekly_sales": 487473.25888301025,
+          "low": 253353.11555653127,
+          "high": 785319.8701493565
+        },
+        {
+          "weekly_spend": 74072.14285714286,
+          "weekly_sales": 506656.1229260931,
+          "low": 258295.81295133563,
+          "high": 832703.725672828
+        },
+        {
+          "weekly_spend": 79770.0,
+          "weekly_sales": 524190.19168533426,
+          "low": 261659.04699792867,
+          "high": 881871.1040879788
+        }
+      ]
+    },
+    "ott_spend": {
+      "label": "ott",
+      "total_spend": 9180190.0,
+      "contribution": {
+        "mean": 88221180.97918373,
+        "low": 44936576.89451851,
+        "high": 133740607.86974421
+      },
+      "contribution_share_pct": {
+        "mean": 18.460092499808496,
+        "low": 9.402882129783569,
+        "high": 27.984934738502723
+      },
+      "avg_roas": {
+        "mean": 9.609951534683237,
+        "low": 4.894950637679449,
+        "high": 14.568392143272005
+      },
+      "marginal_roas": {
+        "mean": 2.625391914973738,
+        "low": 0.10576940318312407,
+        "high": 7.638522715825465
+      },
+      "prob_best_avg_roas_pct": 5.425,
+      "prob_best_marginal_roas_pct": 1.8499999999999999,
+      "typical_weekly_spend": 57737.044025157236,
+      "weeks_active": 159,
+      "adstock_retention": 0.681423386518044,
+      "saturation_lam": 5.02856441201437,
+      "response_curve": [
+        {
+          "weekly_spend": 0.0,
+          "weekly_sales": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        {
+          "weekly_spend": 8827.5,
+          "weekly_sales": 158287.5159782851,
+          "low": 50009.34397012456,
+          "high": 344478.5488367592
+        },
+        {
+          "weekly_spend": 17655.0,
+          "weekly_sales": 284301.8913225695,
+          "low": 99406.71574159947,
+          "high": 553814.6443589627
+        },
+        {
+          "weekly_spend": 26482.5,
+          "weekly_sales": 373373.5764215053,
+          "low": 147059.23441719153,
+          "high": 656723.1340209146
+        },
+        {
+          "weekly_spend": 35310.0,
+          "weekly_sales": 434704.75080189,
+          "low": 191992.81316527372,
+          "high": 708410.7388060925
+        },
+        {
+          "weekly_spend": 44137.5,
+          "weekly_sales": 477716.3465756176,
+          "low": 231868.86694884193,
+          "high": 732820.7934451306
+        },
+        {
+          "weekly_spend": 52965.0,
+          "weekly_sales": 508937.7789357472,
+          "low": 268337.124732155,
+          "high": 748834.3953640428
+        },
+        {
+          "weekly_spend": 61792.5,
+          "weekly_sales": 532464.6470320681,
+          "low": 292057.74689487903,
+          "high": 759582.2496622074
+        },
+        {
+          "weekly_spend": 70620.0,
+          "weekly_sales": 550820.4818734168,
+          "low": 314061.89230285055,
+          "high": 769867.515138225
+        },
+        {
+          "weekly_spend": 79447.5,
+          "weekly_sales": 565580.754470748,
+          "low": 326704.52600216627,
+          "high": 782302.5407567432
+        },
+        {
+          "weekly_spend": 88275.0,
+          "weekly_sales": 577754.7811143453,
+          "low": 337548.4464797681,
+          "high": 798412.5242228888
+        },
+        {
+          "weekly_spend": 97102.5,
+          "weekly_sales": 588009.1867481632,
+          "low": 344429.96418160334,
+          "high": 819577.7789144934
+        },
+        {
+          "weekly_spend": 105930.0,
+          "weekly_sales": 596798.2046411586,
+          "low": 349781.60162366676,
+          "high": 845501.9209577851
+        },
+        {
+          "weekly_spend": 114757.5,
+          "weekly_sales": 604440.7254763653,
+          "low": 353697.90729455015,
+          "high": 875938.4933934668
+        },
+        {
+          "weekly_spend": 123585.0,
+          "weekly_sales": 611166.8742197588,
+          "low": 356566.0133122899,
+          "high": 914953.7678995011
+        }
+      ]
+    }
+  },
+  "non_media": {
+    "baseline": 47722867.11582637,
+    "trend_and_seasonality": 14104.926867398397,
+    "promotions": -6157754.5929215485,
+    "holiday": 2385887.9550562506,
+    "competitor": -1.7890238579454375e-09,
+    "baseline_share_pct": 9.98590736981965
+  },
+  "totals": {
+    "sales": 477902161.0,
+    "media_contribution": 434162477.20301676,
+    "media_share_pct": 90.84756517830786
+  },
+  "warnings": [
+    "Ranges show statistical uncertainty given the model; they do not cover the risk that the model structure is wrong. Treat ROAS as indicative, not proven causal effects.",
+    "Every week had at least 3 channels active, so there is no week without media. The baseline vs media split is extrapolated and uncertain.",
+    "Marginal ROAS is only reliable near each channel's typical weekly spend; it says little about spending several times more than the channel has ever spent.",
+    "Media explains over 90% of sales in this model, which is unusually high.",
+    "youtube: very uncertain (average ROAS 94% range 0.2 to 5.8).",
+    "newspaper: very uncertain (average ROAS 94% range 6.2 to 42.1)."
+  ]
+}

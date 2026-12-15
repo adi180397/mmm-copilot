@@ -4,11 +4,12 @@ from typing import Literal, Optional, TypedDict
 
 class AgentState(TypedDict, total=False):
     question: str
-    route: Literal["sql", "unsupported"]
+    route: Literal["sql","mmm" "unsupported"]
     sql: Optional[str]
     rows: Optional[list]
     error: Optional[str]
     attempts: int
     answer: str
+    mmm_summary: Optional[str]
     
 

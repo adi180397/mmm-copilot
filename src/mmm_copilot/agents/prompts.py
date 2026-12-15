@@ -38,3 +38,22 @@ UNSUPPORTED_MESSAGE = (
     "I can currently answer questions that need looking up numbers in the sales and media-spend data "
     "(for example totals, rankings or trends by channel). That question needs a tool I don't have yet."
 )
+
+
+
+
+MMM_ANSWER_PROMPT = """Answer the user's question using ONLY the marketing mix model results below.
+Rules:
+- Use only numbers that appear in the results. Do not invent or recompute figures.
+- Quote ranges, not just single numbers, for example "about 12 (range 10 to 13)". The range shows how sure the model is.
+- For "best ROI" style questions, separate average ROAS (past return) from marginal ROAS (return on the next unit
+  of spend), and use the 'chance best' percentages to say how confident the ranking is.
+- Marginal ROAS only applies near typical weekly spend; never suggest spending many times more.
+- If a range is very wide, or the sampler check is not clean, say so.
+- Add ONE short caveat taken from the caveats list.
+- Be concise (4-7 sentences).
+
+Question: {question}
+
+Results:
+{summary}"""

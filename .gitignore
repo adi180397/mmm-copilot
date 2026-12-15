@@ -10,3 +10,4 @@ data/processed/
 *.db
 .pytest_cache/
 *.egg-info/
+artifacts/mmm/model.nc
