@@ -22,6 +22,7 @@ EXAMPLES = [
 ROUTE_LABELS = {
     "sql": "Answered from the data (SQL)",
     "mmm": "Answered from the marketing mix model results",
+    "rag": "Answered from the documentation (RAG)",
     "unsupported": "Outside what I can do yet",
 }
 
@@ -40,9 +41,20 @@ def show_details(m: dict):
     """Under an answer: which route was used, the model results used, the SQL, and the rows."""
     if m.get("route") in ROUTE_LABELS:
         st.caption(ROUTE_LABELS[m["route"]])
+        
     if m.get("mmm_summary"):
         with st.expander("Model results used"):
             st.text(m["mmm_summary"])
+    
+    if m.get("sources"):
+        with st.expander("Sources"):
+            for s in m["sources"]:
+                label = s["title"] + (f" > {s['heading']}" if s["heading"] else "")
+                link = f"[{label}]({s['url']})" if str(s["url"]).startswith("http") else f"{label} ({s['url']})"
+                relevance = f" · relevance {s['score']}" if s.get("score") is not None else ""
+                st.markdown(f"**[{s['n']}]** {link}{relevance}")
+            
+    
     if m.get("sql"):
         with st.expander("SQL used"):
             st.code(m["sql"], language="sql")
@@ -115,7 +127,7 @@ if question:
                 out = agent.invoke({"question": question})
                 reply = {"role": "assistant", "content": out["answer"], "route": out.get("route"),
                          "sql": out.get("sql"), "rows": out.get("rows"),
-                         "mmm_summary": out.get("mmm_summary")}
+                         "mmm_summary": out.get("mmm_summary"),"sources":out.get("sources")}
             except Exception as e:  # e.g. rate limit or network error
                 reply = {"role": "assistant", "content": f"Sorry, something went wrong: {e}"}
         st.markdown(reply["content"])

@@ -1,0 +1,11 @@
+{
+  "status": "built",
+  "documents": 100,
+  "chunks": 1349,
+  "embedded_now": 1349,
+  "reused_from_cache": 0,
+  "seconds": 123.8,
+  "fingerprint": "20d57ebefa10fcf7d2a2129de70cb69050b392b6aa921b0c8292e1b6a75c25cd",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "built_at": "2026-12-16 21:20:57"
+}
