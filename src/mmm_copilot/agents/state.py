@@ -13,3 +13,5 @@ class AgentState(TypedDict, total=False):
     error: Optional[str]
     attempts: int
     answer: str
+    review_sql: bool
+    rejected: bool

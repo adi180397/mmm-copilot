@@ -1,0 +1,15 @@
+myenv/
+.venv/
+.git/
+.vscode/
+.env
+logs/
+__pycache__/
+*.pyc
+notebook/
+notebooks/
+tests/
+data/processed/
+data/knowledge_base/
+artifacts/rag/
+artifacts/mmm/model.nc

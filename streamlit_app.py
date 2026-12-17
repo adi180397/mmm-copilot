@@ -6,6 +6,9 @@ from mmm_copilot.agents.graph import build_graph
 from mmm_copilot.data.config import ROOT
 from mmm_copilot.llm import get_llm
 from mmm_copilot.tools.mmm_tools import load_results
+import uuid
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
 
 DB_PATH = ROOT / "data" / "processed" / "mmm.db"
 
@@ -34,8 +37,7 @@ st.caption("Ask about weekly sales and media spend, or about what the marketing 
 @st.cache_resource
 def load_agent():
     """Build the LangGraph agent once and reuse it across reruns."""
-    return build_graph(get_llm(), str(DB_PATH))
-
+    return build_graph(get_llm(), str(DB_PATH), checkpointer=InMemorySaver())
 
 def show_details(m: dict):
     """Under an answer: which route was used, the model results used, the SQL, and the rows."""
@@ -80,7 +82,17 @@ def show_model_status():
     if diag:
         st.caption("Sampler check: " + ("clean ✅" if diag.get("ok") else "not clean ⚠️"))
 
+def new_config() -> dict:
+    """Every question gets its OWN thread, otherwise state from an earlier question leaks into the next one."""
+    return {"configurable": {"thread_id": str(uuid.uuid4())}}
 
+
+def to_reply(out: dict) -> dict:
+    return {"role": "assistant", "content": out["answer"], "route": out.get("route"),
+            "sql": None if out.get("rejected") else out.get("sql"), "rows": out.get("rows"),
+            "mmm_summary": out.get("mmm_summary"), "sources": out.get("sources")}
+    
+    
 # ---- startup checks: show a clear message instead of a crash ----
 if not DB_PATH.exists():
     st.error(f"Database not found at {DB_PATH}. Run: python scripts/build_db.py")
@@ -94,11 +106,16 @@ except Exception as e:
 # ---- sidebar ----
 with st.sidebar:
     show_model_status()
+    review_sql = st.toggle("Review SQL before it runs", value=False,
+                           help="Pause after the SQL is drafted so you can approve, edit or cancel it.")
+    
+    
     st.subheader("Try an example")
     for q in EXAMPLES:
         st.button(q, key=f"ex_{q}", on_click=lambda q=q: st.session_state.update(pending=q))
     if st.button("Clear chat"):
         st.session_state.messages = []
+        st.session_state.pop("review", None)  
         st.rerun()
 
 # ---- chat history ----
@@ -110,6 +127,30 @@ for m in st.session_state.messages:
         st.markdown(m["content"])
         if m["role"] == "assistant":
             show_details(m)
+            
+# ---- a paused query waiting for a human decision ----
+review = st.session_state.get("review")
+if review:
+    thread = review["config"]["configurable"]["thread_id"]
+    with st.chat_message("assistant"):
+        st.markdown("I drafted this query. Review it before it runs:")
+        edited = st.text_area("SQL", review["sql"], key=f"review_text_{thread}", height=140)
+        col_run, col_cancel = st.columns(2)
+        do_run = col_run.button("Run query", type="primary")
+        do_cancel = col_cancel.button("Cancel")
+    if do_run or do_cancel:
+        if do_cancel:
+            decision = {"action": "reject"}
+        else:
+            decision = {"action": "edit" if edited.strip() != review["sql"].strip() else "approve", "sql": edited}
+        try:
+            reply = to_reply(agent.invoke(Command(resume=decision), review["config"]))
+        except Exception as e:
+            reply = {"role": "assistant", "content": f"Sorry, something went wrong: {e}"}
+        st.session_state.messages.append(reply)
+        del st.session_state["review"]
+        st.rerun()
+    st.stop()                                   # no new question while a review is pending
 
 # ---- new question (typed, or clicked from the sidebar) ----
 question = st.chat_input("Ask a question about your marketing data")
@@ -118,18 +159,22 @@ if question is None:
 
 if question:
     st.session_state.messages.append({"role": "user", "content": question})
-    with st.chat_message("user"):
-        st.markdown(question)
-
+    config, paused, reply = new_config(), None, None
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
             try:
-                out = agent.invoke({"question": question})
-                reply = {"role": "assistant", "content": out["answer"], "route": out.get("route"),
-                         "sql": out.get("sql"), "rows": out.get("rows"),
-                         "mmm_summary": out.get("mmm_summary"),"sources":out.get("sources")}
+                out = agent.invoke({"question": question, "review_sql": review_sql}, config)
+                if "__interrupt__" in out:        # the graph paused and is waiting for a human
+                    paused = {"config": config, "sql": out["__interrupt__"][0].value["sql"]}
+                else:
+                    reply = to_reply(out)
             except Exception as e:  # e.g. rate limit or network error
                 reply = {"role": "assistant", "content": f"Sorry, something went wrong: {e}"}
-        st.markdown(reply["content"])
-        show_details(reply)
-    st.session_state.messages.append(reply)
+        if reply:
+            st.markdown(reply["content"])
+            show_details(reply)
+    if paused:
+        st.session_state.review = paused
+        st.rerun()
+    if reply:
+        st.session_state.messages.append(reply)
