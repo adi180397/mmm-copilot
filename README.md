@@ -159,7 +159,7 @@ mmm-copilot/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone (https://github.com/adi180397/mmm-copilot)
 cd mmm-copilot
 ```
 
