@@ -114,46 +114,6 @@ Instead of sending every query through a single LLM chain, the system uses speci
 
 ---
 
-## 📂 Project Structure
-
-```text
-mmm-copilot/
-│
-├── app/
-│   └── streamlit_app.py
-│
-├── mmm_copilot/
-│   ├── agents/
-│   │   ├── graph.py
-│   │   ├── nodes.py
-│   │   └── state.py
-│   │
-│   ├── tools/
-│   │   ├── mmm_tool.py
-│   │   ├── sql_tool.py
-│   │   └── rag_tool.py
-│   │
-│   └── ...
-│
-├── data/
-│   └── processed/
-│       └── mmm.db
-│
-├── artifacts/
-│   └── mmm/
-│       └── results.json
-│
-├── requirements.txt
-├── Dockerfile
-├── .dockerignore
-├── .gitignore
-└── README.md
-```
-
-*Note: This is a representative structure. Adjust the tree to match the actual files in your repository.*
-
----
-
 ## ⚙️ Installation and Setup
 
 ### 1. Clone the Repository
